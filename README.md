@@ -116,6 +116,19 @@ This is the standard way to add a local MCP server to Claude Desktop, and it doe
    repository. If the file already has other servers, add this one next to them rather than replacing
    the file.
 
+   The JSON below has a placeholder path (`C:\Users\you\facet\server.py` /
+   `/Users/you/facet/server.py`) - it won't be yours, so get your own full path first:
+   - **Windows**: open PowerShell, `cd` into the `facet` folder (the one with `server.py` in it), then
+     run `(Get-Location).Path + "\server.py"` and copy what it prints. (Or in File Explorer,
+     Shift+Right-click `server.py` and choose "Copy as path".) Paste that into the JSON in place of the
+     placeholder, then double every backslash (`\` becomes `\\`) - JSON treats a lone backslash as an
+     escape character, so the path won't parse otherwise.
+   - **macOS or Linux**: open Terminal, `cd` into the `facet` folder, then run `pwd` and add `/server.py`
+     to the end of what it prints - or run `realpath server.py` to get the whole path in one step. Paste
+     that into the JSON in place of the placeholder; no escaping needed.
+
+   Only the path changes - leave `"command": "uv"` and the rest of the JSON as shown.
+
    Windows (note the doubled backslashes):
 
    ```json
