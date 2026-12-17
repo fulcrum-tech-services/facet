@@ -1,0 +1,15 @@
+{
+  "name": "facet",
+  "description": "Facet by Fulcrum Technology Services - an AI-driven storytelling RPG for Claude Code and Cowork.",
+  "owner": {
+    "name": "Fulcrum Technology Services",
+    "url": "https://fulcrumtechservices.com"
+  },
+  "plugins": [
+    {
+      "name": "facet",
+      "source": "./",
+      "description": "An AI-driven storytelling RPG - a solo tabletop game run by Claude: a game engine (oracles, scenes, clocks, places, characters, a living world) that keeps your campaign on your own computer. Uses your own Claude plan; nothing is sent anywhere else."
+    }
+  ]
+}

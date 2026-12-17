@@ -1,0 +1,20 @@
+{
+  "name": "facet",
+  "displayName": "Facet",
+  "version": "0.1.0",
+  "description": "An AI-driven storytelling RPG - a solo tabletop game run by Claude: a game engine (oracles, scenes, clocks, places, characters, a living world) that keeps your campaign on your own computer. Uses your own Claude plan; nothing is sent anywhere else.",
+  "author": {
+    "name": "Fulcrum Technology Services",
+    "url": "https://fulcrumtechservices.com"
+  },
+  "license": "AGPL-3.0-or-later",
+  "keywords": [
+    "rpg",
+    "solo",
+    "tabletop",
+    "game",
+    "fiction"
+  ],
+  "homepage": "https://github.com/fulcrum-tech-services/facet",
+  "repository": "https://github.com/fulcrum-tech-services/facet"
+}
