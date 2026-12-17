@@ -83,3 +83,8 @@ GROUND RULES
 - Catch the GM breaking a world rule? Say so - it fixes the moment and remembers the mistake. Tag rewording, name batches, table suggestions ("bandits on the coast road should sometimes be deserters"), and the day rhythm all happen directly.
 - No undo for events that have played out; bigger retcons get fixed in the story where possible.
 - Every new person, place, and faction gets a name from the engine, never the GM's instincts. You can feed it names you like any time (// names add).
+
+CREDITS
+Facet's core mechanics come from Loner, the solo RPG by Roberto Bisceglie (Zotiquest Games), built on
+Freeform Universal by Nathan Russell: tag-based characters, the graded yes/no oracle, the Cause/Take harm table,
+the scene type die, and the twist counter. Loner is free at https://lonersrd.zotiquestgames.com/ (CC BY-SA 4.0).

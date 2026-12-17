@@ -35,7 +35,8 @@ name or logo. A fork must use its own name.
 
 Facet's mechanics are its own implementation, informed by these games and techniques:
 
-- Loner, by Roberto Bisceglie (CC BY-SA 4.0): tag-based characters, the graded yes/no oracle, the
+- Loner, by Roberto Bisceglie, Zotiquest Games (CC BY-SA 4.0; built on Freeform Universal by Nathan Russell;
+  https://lonersrd.zotiquestgames.com/): tag-based characters, the graded yes/no oracle, the
   Cause/Take harm table, the scene type die, and the twist counter.
 - Return of the Lazy Dungeon Master, by Mike Shea (Sly Flourish): the eight-step prep structure.
 - The Three Clue Rule, by Justin Alexander (The Alexandrian): three discovery paths per core secret.

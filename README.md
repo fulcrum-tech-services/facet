@@ -310,6 +310,18 @@ touch your real one.
 - `docs/player-quick-reference.md`: the player's cheat sheet.
 - `.claude-plugin/` and `.mcp.json`: plugin and marketplace definitions.
 
+## Credits
+
+Facet's core mechanics owe a lot to [**Loner**](https://lonersrd.zotiquestgames.com/), the solo roleplaying
+game by Roberto Bisceglie (Zotiquest Games), itself built on Nathan Russell's *Freeform Universal*. Facet's
+tag-based characters, graded yes/no oracle, Cause/Take harm table, scene type die, and twist counter all come
+from Loner's ideas. Loner is free to read and is licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Facet's rules are its own implementation, not
+a copy of Loner's text. If you enjoy Facet, go play Loner.
+
+Facet's prep and mystery structure also draws on Mike Shea's *Return of the Lazy Dungeon Master* and Justin
+Alexander's *Three Clue Rule*. The full list is in [LICENSING.md](LICENSING.md).
+
 ## License
 
 Free for everyone, but no closed or paid forks. The code is GNU AGPL v3 or later; the written game
