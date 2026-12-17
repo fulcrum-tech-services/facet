@@ -108,10 +108,17 @@ sessions signed in to the same account.
 
 This is the standard way to add a local MCP server to Claude Desktop, and it doesn't involve plugins.
 
-1. In Claude Desktop, open **Settings > Developer > Edit Config**. The file is at:
-   - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
-   - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+1. Open `claude_desktop_config.json` in a text editor. Claude Desktop's own menu for this has moved
+   between versions - some have **Settings > Developer > Edit Config**, newer ones only expose
+   extensions under **Settings > Desktop app > Extensions**, and some don't have an in-app shortcut
+   to this file at all. If you see **Settings > Developer**, its **Edit Config** button opens the file
+   for you and you can skip the rest of this step. Otherwise, open the file directly at:
+   - Windows: `%APPDATA%\Claude\claude_desktop_config.json` (paste that into File Explorer's address bar,
+     or run `notepad %APPDATA%\Claude\claude_desktop_config.json` from a terminal)
+   - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json` (in Terminal:
+     `open -e ~/"Library/Application Support/Claude/claude_desktop_config.json"`)
    - Linux: `~/.config/Claude/claude_desktop_config.json`
+   If the file (or the `Claude` folder) doesn't exist yet, create it - start from `{"mcpServers": {}}`.
 2. Add a `facet` entry under `mcpServers`, with the full path to `server.py` in your copy of this
    repository. If the file already has other servers, add this one next to them rather than replacing
    the file.
