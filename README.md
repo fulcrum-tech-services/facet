@@ -101,12 +101,21 @@ sessions signed in to the same account.
 3. Open the installed plugin and check its **Connectors** tab. The engine is a local connector: it runs on
    the computer you're using, so uv has to be installed there.
 
-> Not yet tested: whether chat (as opposed to Cowork and Claude Code) starts a plugin's local connector on
-> every platform. If the tools don't appear in chat, use Option C for Desktop chat.
+> Confirmed: in a regular Desktop chat (as opposed to Cowork or the Code tab), this plugin's local
+> connector does not start - the tools never show up in the Connectors list no matter how long you wait
+> or how many times you restart. Option B only works for Cowork and Claude Code sessions on your account;
+> for Desktop chat, skip straight to Option C below.
 
 ### Option C: Claude Desktop chat, config file
 
 This is the standard way to add a local MCP server to Claude Desktop, and it doesn't involve plugins.
+
+Trade-off: because this points at your own standalone copy of the code instead of a plugin Claude Desktop
+manages, it never updates itself. Options A and B refresh from GitHub automatically (or with one command/
+click); here, you're responsible for pulling updates yourself - see
+[Updating and uninstalling](#updating-and-uninstalling). A git clone makes this a one-line `git pull`; a ZIP
+download means re-downloading and unzipping over the old copy. Either way, check in on this occasionally -
+there's no notification when a new version is out.
 
 1. Open `claude_desktop_config.json` in a text editor. Claude Desktop's own menu for this has moved
    between versions - some have **Settings > Developer > Edit Config**, newer ones only expose
@@ -289,8 +298,10 @@ already has `data/solorpg.db` (or per-player `solorpg_user_*.db` files) keeps us
   `/plugin uninstall facet@facet`.
 - Option B: **Check for updates** on the marketplace (or turn on **Sync automatically**); remove it from
   Customize > Plugins.
-- Options C and D: update your copy of the code (`git pull`, or download the new ZIP into the same
-  folder). To remove it, delete the config entry or run `claude mcp remove facet`.
+- Options C and D: these don't auto-update - nothing checks GitHub for you. Pull the new code yourself:
+  `git pull` if you cloned, or download the new ZIP and unzip it over the same folder if you didn't. Do
+  this every so often (e.g. when something seems off, or periodically), since there's no in-app signal that
+  a new version exists. To remove it, delete the config entry or run `claude mcp remove facet`.
 
 None of these delete your campaigns. To remove those too, delete the data folder listed above.
 
@@ -299,6 +310,9 @@ None of these delete your campaigns. To remove those too, delete the data folder
 - **The tools don't show up.** Restart the app completely; Desktop reads its config only at startup.
   Check the JSON (a missing comma breaks the whole file). In Claude Code, run `/mcp` or
   `claude mcp list`, and check the Errors tab in `/plugin`.
+- **Installed via Option B, but no tools in a regular Desktop chat (not Cowork, not the Code tab).** This
+  is a confirmed platform limitation, not a config problem - Desktop chat doesn't start a plugin's local
+  connector. Use Option C instead; see its note on the update trade-off that comes with doing so.
 - **"uv" not found / spawn uv ENOENT.** uv isn't on the app's PATH. Restart the app after installing uv,
   or use the full path to uv in `"command"` (`where uv` on Windows, `which uv` on macOS/Linux).
 - **The first start times out.** The one-time download can take a while on a slow connection. Run the
