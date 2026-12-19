@@ -147,7 +147,8 @@ def ask_oracle(campaign_id: str, question: str, likelihood: str, scene_id: Optio
     """The yes/no oracle for FACTS (is the door locked? is he home?). For anything a character ATTEMPTS,
     use resolve_action instead. likelihood: very unlikely / unlikely / 50/50 / likely / very likely - judge
     it from the fiction. Answer is one of: yes_and, yes, yes_but, no_but, no, no_and (meaning explains
-    each). Honor the grade: 'but' = a complication or consolation, 'and' = something extra. Logged.
+    each). Honor the grade: 'but'/'and' dial how completely the SAME outcome lands - 'but' = incomplete or
+    softened, 'and' = fuller or more extreme - never a slot for a second, unrelated event. Logged.
     scene_id: pass it for a question asked in play (PC-facing) - it counts toward the scene's twist
     counter; at 3 extreme answers the reply carries "twist" (play it now)."""
     return db.db_ask_oracle(campaign_id, question, likelihood, scene_id)
@@ -176,7 +177,8 @@ def resolve_action(scene_id: str, action: str, likelihood: str, stakes: str, tag
         target_node_id: which opposing node (needed when several are standing).
       lethal: a single deadly roll outside a conflict (only in a gritty campaign).
     Reply: band + meaning; cause/take; mint_tag (EVERY hit and every result that matters later mints a
-    tag - bad results mint complications just as reliably as good ones mint advantages); twist_counter
+    tag - bad results mint complications just as reliably as good ones mint advantages, but a complication
+    describes something already in the scene behaving worse, not a new actor or force from nowhere); twist_counter
     and twist (3 extremes in a scene - play the twist now); check_tables on complications; heat;
     conflict_closed; taken_out (the stakes happen + mint ONE lasting harm tag, origin harm - rolls are
     blocked until it exists; Resolve is back to full); pc_death (lethal: put the three choices to the

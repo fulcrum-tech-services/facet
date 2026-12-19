@@ -17,9 +17,9 @@ PLAYING A TURN
 
 THE ROLL
 Every uncertain moment gets one likelihood word, judged from the tags in play (your skills, gear, the place, the situation): very unlikely / unlikely / 50/50 / likely / very likely. "Likely" succeeds about 7 times in 10; "very unlikely" about 1 in 7.
-  yes_and   success plus something extra      no_but   failure with a consolation or a hint
+  yes_and   a fuller success than asked       no_but   the same failure, softened
   yes       clean success                     no       failure
-  yes_but   success at a cost                 no_and   failure that makes things worse
+  yes_but   the same success, incomplete      no_and   the same failure, worse
 Think a roll was misjudged? If the GM missed a tag or a fact that would have changed the likelihood word, it rolls once more at the right word. "That seems harsh" doesn't get a reroll.
 
 YOUR CHARACTER

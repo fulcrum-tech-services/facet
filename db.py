@@ -285,12 +285,12 @@ ORACLE_LADDER = list(ORACLE_CURVE)
 _LIKELIHOOD_ALIASES = {"even": "50/50", "50-50": "50/50", "5050": "50/50", "fifty-fifty": "50/50",
                        "toss-up": "50/50", "coin flip": "50/50"}
 ORACLE_MEANING = {
-    "yes_and": "Yes, and - yes plus an extra benefit or a bigger result than asked",
+    "yes_and": "Yes, and - a fuller yes than asked, a bonus on the same outcome",
     "yes": "Yes",
-    "yes_but": "Yes, but - yes with a cost, complication, or partial result",
-    "no_but": "No, but - no, with a consolation or a hint of something else",
+    "yes_but": "Yes, but - the same yes, incomplete: partial, slower, or costlier, not a bolted-on complication",
+    "no_but": "No, but - the same no, softened: doesn't fully land, or surfaces a true fact already established",
     "no": "No",
-    "no_and": "No, and - no, and things get worse",
+    "no_and": "No, and - the same no, worse",
 }
 
 

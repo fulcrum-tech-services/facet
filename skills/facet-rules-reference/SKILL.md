@@ -24,12 +24,17 @@ circumstances. The most specific matching tag anchors it: a defining competence 
 straight to very likely; a loosely related tag moves it a notch at most. No adding up, no modifiers on top.
 
 The six results, best to worst:
-  yes_and   success plus something extra - a bigger result than asked, or a bonus
+  yes_and   a fuller success than asked - a bonus riding on the SAME outcome
   yes       clean success
-  yes_but   success at a cost - a complication, or only part of what was wanted
-  no_but    failure with a consolation, or a hint of something else
+  yes_but   the SAME success, incomplete - partial, slower, costlier, or less clean, never a reason to bolt on a separate complication
+  no_but    the SAME failure, softened - doesn't fully land, or surfaces a true fact about something already established
   no        failure
-  no_and    failure that makes things worse
+  no_and    the SAME failure, worse - a fuller failure than feared
+
+"But" and "and" are a dial on how completely the one stated outcome lands, not a slot for a second, unrelated
+event. A newly invented actor, object, or force (a monster, a storm, a hidden power) is reserved for when
+nothing already established in the scene's tags can plausibly supply the cost or consolation - and never
+twice in the same scene.
 
 The odds behind each word (percent):
                    yes_and  yes  yes_but | no_but  no  no_and | any yes  extreme
