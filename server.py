@@ -345,8 +345,13 @@ def resolve_scene(scene_id: str, end_time: str, scene_summary: str, bookkeeping:
       question_status: the SCENARIO's dramatic question after this scene - "open: <what's still
         outstanding>" or "answered: <how>". Advance the scenario clock first if this scene moved it.
     relationship_shifts (optional): did anyone's feeling toward the PC shift this scene? Each
-      {character_id, delta, why} (toward the PC) or {source_id, target_id, delta, why} (anyone else).
-      All checked first - one bad entry refuses the whole close. Band crossings come back in
+    {character_id, delta, why} (toward the PC) or {source_id, target_id, delta, why} (anyone else).
+    All checked first - one bad entry refuses the whole close.
+    The reply's turns_logged_this_scene counts this scene's log_story_event calls - check it. If real
+    play happened here and it's 0 (never true for a meanwhile, which has no player turns), next_step
+    says so: backfill one log_story_event call per turn from this chat's own context right now, before
+    anything else - it's still valid against an already-resolved scene_id, but unrecoverable once this
+    chat scrolls past. Band crossings come back in
       "relationships" with tags_for_review: settle them in the same turn. A big moment mid-scene
       (a betrayal lands) goes through relationship(feel) right then instead.
     A MEANWHILE scene closes only once the focus world actor's move is recorded (world_actor(record_action)

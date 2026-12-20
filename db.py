@@ -2348,7 +2348,11 @@ def db_resolve_scene(scene_id: str, end_time: str, scene_summary: str, archive_j
     outstanding>" or "answered: <how>" for the SCENARIO's dramatic question. Both are stored on the
     scene; next_step in the reply says what to do now. end_time (in-world) becomes the campaign clock.
     relationship_shifts (v11): feelings that moved this scene - [{character_id, delta, why}] (toward the PC) or
-    [{source_id, target_id, delta, why}]; all checked before anything is written, applied like relationship(feel)."""
+    [{source_id, target_id, delta, why}]; all checked before anything is written, applied like relationship(feel).
+    turns_logged_this_scene (reply): how many log_story_event calls landed for this scene_id. A non-meanwhile
+    scene closing at 0 gets next_step prefixed with a backfill instruction - log_story_event has no status
+    gate, so turns can still be logged for this scene_id after it's resolved, from this chat's own context,
+    before it scrolls out of reach."""
     err = _question_status_error(question_status, "question_status")
     if err:
         return _rejected([err])
@@ -2368,6 +2372,9 @@ def db_resolve_scene(scene_id: str, end_time: str, scene_summary: str, archive_j
         return _rejected(serr)
     with get_conn() as conn:
         pre = _scene_row(conn, scene_id)
+        turns_logged = conn.execute(
+            "SELECT COUNT(*) FROM story_events WHERE scene_id = ?", (scene_id,)
+        ).fetchone()[0]
         if pre and _death_pending(conn, pre["campaign_id"]):
             return _rejected(["the PC's death is pending - put the choices to the player, then conflict(resolve_death)"])
         if pre and _harm_owed(conn, pre["campaign_id"]):
@@ -2452,9 +2459,15 @@ def db_resolve_scene(scene_id: str, end_time: str, scene_summary: str, archive_j
     elif qs.startswith("open") and sc_clock and sc_clock["current"] >= sc_clock["max"]:
         next_step = ("the scenario clock is full but you marked the question open - tell the player in one line "
                      "why it continues, or close it (ENDING A SCENARIO)")
+    if turns_logged == 0 and pre and pre["scene_type"] != "meanwhile":
+        next_step = ("0 turns were logged for this scene via log_story_event - if real play happened here "
+                     "(not just color), backfill one log_story_event call per turn from this chat's own context "
+                     "right now, same scene_id, before anything else: it's unrecoverable once this chat scrolls "
+                     "past. ") + next_step
     world = _world_on_resolve_scene(scene_id)
     out = {"scene_id": scene_id, "end_time": end_time, "scene_summary": scene_summary,
            "archive_json_path": archive_json_path, "tags_lapsed": expired, "next_step": next_step,
+           "turns_logged_this_scene": turns_logged,
            "next_scene": {"die": die, "type": next_type, "meaning": SCENE_TYPE_MEANING[next_type],
                           **({"note": type_note} if type_note else {})}}
     if refill is not None:
